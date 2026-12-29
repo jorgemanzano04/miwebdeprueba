@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cerrajero en Madrid</title>
+<meta name="description" content="Cerrajero en Madrid: apertura de puertas, cambio de bombín, cerraduras de seguridad y cierres metálicos. Precio cerrado antes de empezar. Llama o escribe por WhatsApp.">
+<meta name="theme-color" content="#a3182b">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Cerrajero en Madrid">
+<meta property="og:description" content="Aperturas, bombines y cerraduras de seguridad. Precio cerrado antes de empezar.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<div id="borrador" class="borrador" role="status" hidden></div>
+
+<header class="banda cabecera">
+  <a class="marca" href="#contenido">
+    <svg viewBox="0 0 24 32" aria-hidden="true"><path d="M12 1a9 9 0 0 0-5 16.5L4 31h16l-3-13.5A9 9 0 0 0 12 1z" fill="currentColor"/></svg>
+    <span data-nombre>Cerrajero en Madrid</span>
+  </a>
+  <nav aria-label="Principal">
+    <a href="#situacion">Qué te pasa</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#precio">Precio</a>
+    <a href="#zonas">Zonas</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+  <a class="boton claro" data-llamar href="#contacto">Llamar</a>
+</header>
+
+<main id="contenido">
+  <section class="banda portada">
+    <div>
+      <h1>Cerrajero en Madrid: abro, cambio y refuerzo tu cerradura</h1>
+      <p class="entrada">Cuéntame qué pasa con tu puerta y te digo qué hace falta y cuánto cuesta antes de ponerme a trabajar.</p>
+      <div class="acciones">
+        <a class="boton laton" data-llamar data-largo href="#contacto">Llamar ahora</a>
+        <a class="boton linea" data-whatsapp href="#contacto">Escribir por WhatsApp</a>
+      </div>
+      <p class="horario" data-si="horario" hidden></p>
+    </div>
+    <figure>
+      <svg id="cerradura" viewBox="0 0 640 430" role="img" aria-label="Corte de un bombín: la llave levanta los pitones hasta que quedan alineados y el cilindro puede girar">
+        <defs>
+          <linearGradient id="acero" x2="0" y2="1"><stop stop-color="#f3eeea"/><stop offset="1" stop-color="#b9b0ad"/></linearGradient>
+          <linearGradient id="laton" x2="0" y2="1"><stop stop-color="#ffd873"/><stop offset="1" stop-color="#d99a26"/></linearGradient>
+          <linearGradient id="hierro" x2="0" y2="1"><stop stop-color="#fdfbf9"/><stop offset="1" stop-color="#8f8786"/></linearGradient>
+        </defs>
+        <path d="M218 66h400a18 18 0 0 1 18 18v310a18 18 0 0 1-18 18H218a18 18 0 0 1-18-18V84a18 18 0 0 1 18-18z" fill="#5f0c18" opacity=".55" transform="translate(-14 16)"/>
+        <rect x="200" y="50" width="430" height="346" rx="18" fill="url(#acero)"/>
+        <rect x="200" y="210" width="410" height="156" fill="url(#laton)"/>
+        <rect x="200" y="210" width="410" height="4" fill="#fff0c2"/>
+        <rect x="200" y="256" width="392" height="84" rx="4" fill="#3d1410"/>
+        <g id="pitones"></g>
+        <g id="llave"></g>
+        <path d="M200 210h430" stroke="#a3182b" stroke-width="2" stroke-dasharray="7 6"/>
+      </svg>
+      <figcaption>
+        <label for="meter">Desliza para meter la llave</label>
+        <input id="meter" type="range" min="0" max="100" value="100">
+        <output id="estado" for="meter">Pitones alineados: el bombín gira</output>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="banda situacion" id="situacion">
+    <h2>¿Qué te ha pasado?</h2>
+    <p class="entrada">Elige tu caso. Te digo qué puedes hacer ya y qué haría yo al llegar.</p>
+    <div class="casos">
+      <div id="casos" class="lista-casos" role="group" aria-label="Situaciones"></div>
+      <div id="respuesta" class="respuesta" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="banda servicios" id="servicios">
+    <h2>Servicios de cerrajería</h2>
+    <dl>
+      <div><dt>Apertura de puertas</dt><dd>Viviendas, portales, trasteros y locales. Siempre pruebo primero a abrir sin romper; si hay que taladrar el bombín, te lo digo antes.</dd></div>
+      <div><dt>Cambio de bombín</dt><dd>Por mudanza, pérdida de llaves o desgaste. Se cambia solo el cilindro y se conserva la cerradura.</dd></div>
+      <div><dt>Cerraduras de seguridad</dt><dd>Bombines antibumping y antirrotura, escudos protectores y cerrojos adicionales, según lo que admita tu puerta.</dd></div>
+      <div><dt>Reparación y ajuste</dt><dd>Llaves que se atascan, puertas descolgadas, resbalones que no entran y cerraduras que hay que forzar.</dd></div>
+      <div><dt>Cierres metálicos</dt><dd>Apertura y reparación de persianas de local, cambio de cerraduras de suelo y laterales.</dd></div>
+      <div><dt>Comunidades y empresas</dt><dd>Portales, cuartos comunes y juegos de llaves amaestradas para que cada persona abra solo lo que le toca.</dd></div>
+    </dl>
+  </section>
+
+  <section class="banda precio" id="precio">
+    <div>
+      <h2>Sabes el precio antes de que saque la herramienta</h2>
+      <p class="entrada">En una urgencia es fácil aceptar cualquier cosa. Así trabajo yo, y así deberías exigírselo a cualquier cerrajero.</p>
+      <a class="boton laton" data-whatsapp href="#contacto">Pedir precio por WhatsApp</a>
+    </div>
+    <ol>
+      <li><h3>Me cuentas el problema</h3><p>Por teléfono o con una foto de la puerta y la cerradura. Con eso ya te doy una orientación de precio.</p></li>
+      <li><h3>Lo veo y te doy el total</h3><p>Desplazamiento, mano de obra, piezas e IVA, todo sumado. Si no te convence, no empiezo.</p></li>
+      <li><h3>Lo arreglo y lo probamos juntos</h3><p>Abres y cierras tú con todas las llaves antes de pagar.</p></li>
+      <li><h3>Te llevas la factura</h3><p>Con el trabajo y las piezas detalladas. La necesitarás para la garantía o para el seguro.</p></li>
+    </ol>
+  </section>
+
+  <section class="banda zonas" id="zonas">
+    <h2>Trabajo en los 21 distritos de Madrid</h2>
+    <p class="entrada">Toca el tuyo para pedir cita allí. Si estás en otro municipio, pregúntame.</p>
+    <ul id="distritos"></ul>
+  </section>
+
+  <section class="banda preguntas" id="preguntas">
+    <h2>Preguntas frecuentes</h2>
+    <div>
+      <details open><summary>¿Vas a tener que romper la cerradura?</summary><p>Si la puerta solo está cerrada de golpe, sin la llave echada, lo habitual es abrirla sin daños. Con la llave echada depende del bombín: a veces hay que taladrarlo y poner uno nuevo. Te lo digo antes de hacerlo.</p></details>
+      <details><summary>¿Tengo que demostrar que vivo en la casa?</summary><p>Sí, te pediré que te identifiques y que acredites tu relación con la vivienda, por ejemplo con el DNI, el contrato o un recibo. Si la documentación está dentro, la compruebo en cuanto abramos. Es por tu seguridad.</p></details>
+      <details><summary>¿Lo cubre mi seguro de hogar?</summary><p>Muchas pólizas incluyen cerrajería urgente, y algunas solo si acude su propio profesional. Llama primero a tu seguro. Si te reembolsan el gasto, usa mi factura detallada.</p></details>
+      <details><summary>Si pierdo las llaves, ¿cambio toda la cerradura?</summary><p>Normalmente basta con cambiar el bombín. Así las llaves perdidas dejan de abrir y conservas el resto del mecanismo.</p></details>
+      <details><summary>¿Cómo sé si mi bombín es seguro?</summary><p>Fíjate en tres cosas: que no sobresalga del escudo más de unos milímetros, que sea antibumping y que tenga línea de rotura. Mándame una foto y te digo lo que tienes.</p></details>
+    </div>
+  </section>
+
+  <section class="banda contacto" id="contacto">
+    <div>
+      <h2>Cuéntame qué necesitas</h2>
+      <p class="entrada">Rellena esto y se abrirá WhatsApp con el mensaje ya escrito. Solo tendrás que enviarlo.</p>
+      <p class="urgente">¿Estás en la calle ahora mismo? Mejor llama.</p>
+      <a class="boton claro" data-llamar data-largo href="#contacto">Llamar ahora</a>
+      <p data-si="email" hidden></p>
+    </div>
+    <form id="formulario">
+      <label for="nombre">Tu nombre <input id="nombre" autocomplete="given-name" required></label>
+      <label for="distrito">Distrito <select id="distrito" required><option value="">Elige distrito</option></select></label>
+      <label for="caso" class="ancho">Qué ha pasado <select id="caso" required><option value="">Elige una opción</option></select></label>
+      <label for="detalle" class="ancho">Detalles (opcional) <textarea id="detalle" rows="3" placeholder="Tipo de puerta, si la llave está echada…"></textarea></label>
+      <button class="boton rojo ancho" type="submit">Abrir WhatsApp con el mensaje</button>
+      <p id="aviso" class="ancho" role="status"></p>
+      <p class="nota ancho">Esta web no guarda tus datos: solo prepara el mensaje.</p>
+    </form>
+  </section>
+</main>
+
+<footer class="banda pie">
+  <strong data-nombre>Cerrajero en Madrid</strong>
+  <p id="legal"></p>
+  <p>Esta web no usa cookies.</p>
+</footer>
+
+<div class="barra-movil">
+  <a class="boton laton" data-llamar href="#contacto">Llamar</a>
+  <a class="boton linea" data-whatsapp href="#contacto">WhatsApp</a>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
