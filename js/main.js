@@ -122,28 +122,7 @@
   });
 
   /* ---------- Bombín interactivo ---------- */
-  const CORTE = 210;      // línea donde deben alinearse los pitones
-  const REPOSO = 306;     // hasta dónde bajan sin llave
-  const RECORRIDO = 400;  // cuánto sale la llave
-  const X = [272, 338, 404, 470, 536];
-  const FONDO = [292, 270, 298, 278, 288];   // profundidad de cada muesca
-
-  // Perfil superior de la llave: muescas planas bajo cada pitón y crestas entre ellas
-  const perfil = [[190, 262], [246, 262]];
-  X.forEach((x, i) => {
-    perfil.push([x - 9, FONDO[i]], [x + 9, FONDO[i]]);
-    if (i < 4) perfil.push([x + 33, 262]);
-  });
-  perfil.push([556, 276], [584, 312]);
-  const altura = (x) => {
-    if (x < perfil[0][0]) return perfil[0][1];
-    for (let i = 1; i < perfil.length; i++) {
-      const [x0, y0] = perfil[i - 1], [x1, y1] = perfil[i];
-      if (x <= x1) return y0 + (y1 - y0) * (x - x0) / (x1 - x0);
-    }
-    return Infinity;
-  };
-
+  const { CORTE, X, FONDO, perfil } = BOMBIN;
   const hoja = perfil.map((p) => p.join(' ')).join('L');
   $('#llave').innerHTML = `
     <path d="M${hoja}L570 334H190Z" fill="url(#hierro)"/>
@@ -151,13 +130,19 @@
     <path fill-rule="evenodd" d="M196 246V350H172C158 384 126 402 92 402C40 402 4 356 4 298S40 194 92 194C126 194 158 212 172 246ZM64 266A32 32 0 1 0 64 330A32 32 0 1 0 64 266Z" fill="url(#hierro)"/>`;
 
   const barra = $('#meter');
-  const estado = $('#estado');
+  const salida = $('#estado');
   const pintar = () => {
-    const d = -RECORRIDO * (1 - barra.value / 100);
+    const { entrada, giro } = BOMBIN.estado(barra.value);
+    const texto = entrada < 1 ? 'Pitones desalineados: bloqueado' : giro < 1 ? 'Pitones alineados: ya puede girar' : 'El bombín gira: abierto';
+    if (salida.textContent !== texto) salida.textContent = texto;
+    salida.classList.toggle('abierto', entrada === 1);
+    if ($('.bombin').classList.contains('con3d')) return;
+    // Dibujo plano de reserva
+    const d = -400 * (1 - entrada);
     $('#llave').setAttribute('transform', `translate(${d} 0)`);
     $('#pitones').innerHTML = X.map((x, i) => {
-      const abajo = Math.min(REPOSO, altura(x - d));
-      const union = abajo - (FONDO[i] - CORTE);   // unión entre pitón y contrapitón
+      const union = BOMBIN.union(i, d);
+      const abajo = union + FONDO[i] - CORTE;
       const techo = union - 44;
       const paso = (techo - 74) / 8;
       const muelle = Array.from({ length: 9 }, (_, n) => `${x + (n % 2 ? 9 : -9)} ${74 + n * paso}`).join('L');
@@ -166,27 +151,25 @@
         <rect x="${x - 12}" y="${techo}" width="24" height="43" rx="2" fill="url(#hierro)"/>
         <path d="M${x - 12} ${union}H${x + 12}V${abajo - 9}L${x + 5} ${abajo}H${x - 5}L${x - 12} ${abajo - 9}Z" fill="#c8323f"/>`;
     }).join('');
-    const abierto = barra.value === '100';
-    estado.textContent = abierto ? 'Pitones alineados: el bombín gira' : 'Pitones desalineados: el bombín está bloqueado';
-    estado.classList.toggle('abierto', abierto);
   };
   barra.addEventListener('input', pintar);
   pintar();
 
   // Una sola animación de entrada, que se cancela si la persona toca el control
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let activa = true;
-    for (const t of ['pointerdown', 'keydown']) barra.addEventListener(t, () => { activa = false; });
+  let tocado = false;
+  for (const t of ['pointerdown', 'keydown']) barra.addEventListener(t, () => { tocado = true; });
+  addEventListener('bombin-listo', () => {
+    pintar();
+    if (tocado || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let inicio;
     const paso = (t) => {
-      if (!activa) return;
+      if (tocado) return;
       inicio ??= t;
-      const p = Math.min(1, (t - inicio) / 1800);
-      barra.value = 35 + 65 * (1 - (1 - p) ** 3);
-      if (p === 1) barra.value = 100;
+      const p = Math.min(1, (t - inicio) / 2600);
+      barra.value = 100 * (p < 0.5 ? 2 * p * p : 1 - 2 * (1 - p) ** 2);
       pintar();
       if (p < 1) requestAnimationFrame(paso);
     };
     requestAnimationFrame(paso);
-  }
+  }, { once: true });
 }

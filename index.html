@@ -44,7 +44,8 @@
       </div>
       <p class="horario" data-si="horario" hidden></p>
     </div>
-    <figure>
+    <figure class="bombin cargando">
+      <canvas id="bombin3d" role="img" aria-label="Bombín en 3D cortado por la mitad: la llave alinea los pitones y el cilindro gira"></canvas>
       <svg id="cerradura" viewBox="0 0 640 430" role="img" aria-label="Corte de un bombín: la llave levanta los pitones hasta que quedan alineados y el cilindro puede girar">
         <defs>
           <linearGradient id="acero" x2="0" y2="1"><stop stop-color="#f3eeea"/><stop offset="1" stop-color="#b9b0ad"/></linearGradient>
@@ -61,9 +62,10 @@
         <path d="M200 210h430" stroke="#a3182b" stroke-width="2" stroke-dasharray="7 6"/>
       </svg>
       <figcaption>
-        <label for="meter">Desliza para meter la llave</label>
+        <label for="meter">Mete la llave y gírala</label>
         <input id="meter" type="range" min="0" max="100" value="100">
-        <output id="estado" for="meter">Pitones alineados: el bombín gira</output>
+        <output id="estado" for="meter"></output>
+        <span class="pista">Arrastra el bombín para verlo desde otro lado</span>
       </figcaption>
     </figure>
   </section>
@@ -80,12 +82,12 @@
   <section class="banda servicios" id="servicios">
     <h2>Servicios de cerrajería</h2>
     <dl>
-      <div><dt>Apertura de puertas</dt><dd>Viviendas, portales, trasteros y locales. Siempre pruebo primero a abrir sin romper; si hay que taladrar el bombín, te lo digo antes.</dd></div>
-      <div><dt>Cambio de bombín</dt><dd>Por mudanza, pérdida de llaves o desgaste. Se cambia solo el cilindro y se conserva la cerradura.</dd></div>
-      <div><dt>Cerraduras de seguridad</dt><dd>Bombines antibumping y antirrotura, escudos protectores y cerrojos adicionales, según lo que admita tu puerta.</dd></div>
-      <div><dt>Reparación y ajuste</dt><dd>Llaves que se atascan, puertas descolgadas, resbalones que no entran y cerraduras que hay que forzar.</dd></div>
-      <div><dt>Cierres metálicos</dt><dd>Apertura y reparación de persianas de local, cambio de cerraduras de suelo y laterales.</dd></div>
-      <div><dt>Comunidades y empresas</dt><dd>Portales, cuartos comunes y juegos de llaves amaestradas para que cada persona abra solo lo que le toca.</dd></div>
+      <div><dt><img src="img/puerta.webp" alt="" width="360" height="280" loading="lazy">Apertura de puertas</dt><dd>Viviendas, portales, trasteros y locales. Siempre pruebo primero a abrir sin romper; si hay que taladrar el bombín, te lo digo antes.</dd></div>
+      <div><dt><img src="img/bombin.webp" alt="" width="360" height="280" loading="lazy">Cambio de bombín</dt><dd>Por mudanza, pérdida de llaves o desgaste. Se cambia solo el cilindro y se conserva la cerradura.</dd></div>
+      <div><dt><img src="img/candado.webp" alt="" width="360" height="280" loading="lazy">Cerraduras de seguridad</dt><dd>Bombines antibumping y antirrotura, escudos protectores y cerrojos adicionales, según lo que admita tu puerta.</dd></div>
+      <div><dt><img src="img/destornillador.webp" alt="" width="360" height="280" loading="lazy">Reparación y ajuste</dt><dd>Llaves que se atascan, puertas descolgadas, resbalones que no entran y cerraduras que hay que forzar.</dd></div>
+      <div><dt><img src="img/cierre.webp" alt="" width="360" height="280" loading="lazy">Cierres metálicos</dt><dd>Apertura y reparación de persianas de local, cambio de cerraduras de suelo y laterales.</dd></div>
+      <div><dt><img src="img/llavero.webp" alt="" width="360" height="280" loading="lazy">Comunidades y empresas</dt><dd>Portales, cuartos comunes y juegos de llaves amaestradas para que cada persona abra solo lo que le toca.</dd></div>
     </dl>
   </section>
 
@@ -152,6 +154,9 @@
 </div>
 
 <script src="js/config.js"></script>
+<script src="js/bombin.js"></script>
 <script src="js/main.js"></script>
+<script src="js/vendor/three-0.160.0.min.js" defer></script>
+<script src="js/bombin3d.js" defer></script>
 </body>
 </html>
